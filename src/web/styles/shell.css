@@ -637,6 +637,30 @@
 	overflow-x: auto;
 }
 
+/* Eight nav items need more room than the three-column header has, so below this width the nav
+   sits beside the brand and wraps instead of running into it. */
+@media (max-width: 1460px) {
+	.site-header {
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 10px 24px;
+		padding: 16px 0 12px;
+	}
+
+	.sidebar-nav {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 8px;
+	}
+
+	.sidebar-group {
+		gap: 0;
+	}
+
+	.site-header-note {
+		display: none;
+	}
+}
+
 @media (max-width: 1080px) {
 	.app-shell {
 		width: min(100% - 40px, 1480px);
@@ -677,6 +701,7 @@
 
 	.sidebar-nav {
 		order: 2;
+		flex-wrap: nowrap;
 		justify-content: flex-start;
 		width: 100%;
 		padding-bottom: 2px;

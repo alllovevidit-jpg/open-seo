@@ -38,7 +38,7 @@ const ComparisonPage = async (props: PageProps<'/report/[id]/compare/[other]'>) 
 		<ComparisonScreen
 			comparison={comparison}
 			settings={settings}
-			linkToWorkspace={!process.env.ADMIN_PASSWORD}
+			linkToWorkspace
 		/>
 	)
 }

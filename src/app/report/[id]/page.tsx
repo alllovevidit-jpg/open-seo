@@ -30,7 +30,7 @@ const ReportPage = async (props: PageProps<'/report/[id]'>) => {
 		<ReportScreen
 			report={report}
 			settings={settings}
-			linkToWorkspace={!process.env.ADMIN_PASSWORD}
+			linkToWorkspace
 		/>
 	)
 }

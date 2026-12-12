@@ -94,7 +94,7 @@ volume, so they survive restarts and updates. The image works on Intel and Apple
 | Delete all saved data | `docker rm -f openseo && docker volume rm openseo-data`                               |
 
 To turn on Core Web Vitals, add a free PageSpeed API key under **Settings** in the app. Other
-options from the table below go in with `-e`, like `-e ADMIN_PASSWORD=…`.
+options from the table below go in with `-e`, like `-e OPENSEO_RATE_LIMIT=30`.
 
 To audit a site running on your own computer, add
 `-e OPENSEO_ALLOW_PRIVATE=true --add-host host.docker.internal:host-gateway` to the command and
@@ -141,7 +141,6 @@ Everything below is optional. With `docker run`, pass them with `-e`; with Compo
 | Variable                     | Does                                                                                                      |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `PAGESPEED_API_KEY`          | A free Google PageSpeed key for Core Web Vitals and screenshots. You can also add it in Settings          |
-| `ADMIN_PASSWORD`             | Asks for a password (user `admin`) on history, the crawler and settings                                   |
 | `OPENSEO_DATA_DIR`           | Where data is stored. Defaults to `./data`                                                                |
 | `UPSTASH_REDIS_REST_URL`     | With `UPSTASH_REDIS_REST_TOKEN`, keeps data in Upstash Redis instead (see On Vercel)                      |
 | `OPENSEO_RATE_LIMIT`         | Audits per visitor per hour, and the same number of share previews. Defaults to 60; 0 turns it off        |
@@ -152,10 +151,6 @@ Everything below is optional. With `docker run`, pass them with `-e`; with Compo
 | `SMTP_URL`                   | The mail server for alert emails, like `smtps://user:password@smtp.example.com:465`                       |
 | `SMTP_FROM`                  | Who alert emails come from, like `Tracegarden <seo@example.com>`                                              |
 | `OPENSEO_SCHEDULER`          | Set to `false` to stop this copy of Tracegarden running monitors                                              |
-
-You only need `ADMIN_PASSWORD` if other people can reach your Tracegarden, like on a shared network.
-Shared reports and comparisons, the home page and Share preview stay open; everything else asks
-for it.
 
 The theme (light by default, or dark, or matching the system), PageSpeed, how many links to check,
 how many pages to crawl and where alerts go are in the app under **Settings**.
@@ -260,10 +255,6 @@ curl -N -X POST https://your-openseo/api/audit -d '{"url": "example.com"}'
 | `POST /api/monitors/:id/run`         | Runs a monitor now, streamed like audits                    |
 | `POST /api/alerts/test`              | Sends a test alert to every channel                         |
 | `POST /api/mcp`                      | The MCP server (see below)                                  |
-
-With `ADMIN_PASSWORD` set, everything except `POST /api/audit`, `GET /api/preview`,
-`GET /api/reports/:id` and `GET /api/compare` needs basic auth. The audit and Share preview pages,
-reports and comparisons stay public too.
 
 ## Terminal
 
@@ -400,11 +391,7 @@ while Tracegarden runs; `OPENSEO_URL` points it elsewhere.
 | `list_monitors`        | Monitors, when they run next and how the last run went                         |
 | `add_monitor`          | Audits a page every day or week, with alerts                                   |
 
-With `ADMIN_PASSWORD` set, clients sign in with basic auth: add
-`--header "Authorization: Basic $(printf 'admin:your-password' | base64)"` to the Claude Code
-command, or a `headers` entry with the same value in Cursor and VS Code. The bridge in the Docker
-image signs in by itself, and outside it takes `OPENSEO_PASSWORD`. Like the rest of the API, MCP
-audits count towards `OPENSEO_RATE_LIMIT`.
+Like the rest of the API, MCP audits count towards `OPENSEO_RATE_LIMIT`.
 
 ## Your data
 

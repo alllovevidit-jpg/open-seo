@@ -5,7 +5,6 @@ services:
         ports:
             - '3000:3000'
         environment:
-            ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
             PAGESPEED_API_KEY: ${PAGESPEED_API_KEY:-}
             OPENSEO_ALLOW_PRIVATE: ${OPENSEO_ALLOW_PRIVATE:-}
             OPENSEO_RATE_LIMIT: ${OPENSEO_RATE_LIMIT:-60}
