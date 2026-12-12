@@ -7,7 +7,7 @@ export const maxDuration = 300
 /**
  * POST /api/mcp: the MCP server, for Claude, Cursor and other AI tools (Streamable HTTP, no
  * sessions). Tools audit pages, read and compare reports, crawl sites, check share previews and
- * manage monitors. Behind ADMIN_PASSWORD like the rest of the API.
+ * manage monitors.
  */
 export function POST(request: Request): Promise<Response> {
 	return handleMcpPost(request, SERVER, TOOLS)

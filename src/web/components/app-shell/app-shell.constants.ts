@@ -19,7 +19,10 @@ export const NAV: NavGroup[] = [
 	},
 	{
 		title: 'Workspace',
-		items: [{ href: '/settings', label: 'Settings', icon: 'settings' }]
+		items: [
+			{ href: '/settings', label: 'Settings', icon: 'settings' },
+			{ href: '/about', label: 'About', icon: 'user' }
+		]
 	}
 ]
 

@@ -147,5 +147,11 @@ export const PATHS = {
 	),
 	play: <path d="M7 5.25v9.5L14.75 10Z" />,
 	pause: <path d="M7.5 5.5v9M12.5 5.5v9" strokeWidth={2} />,
-	sparkline: <path d="M3 14.5 7 9.5l3 3 3-6 4 4.5" />
+	sparkline: <path d="M3 14.5 7 9.5l3 3 3-6 4 4.5" />,
+	user: (
+		<>
+			<circle cx="10" cy="6.75" r="3.25" />
+			<path d="M3.75 16.75c.7-3.1 3.2-4.75 6.25-4.75s5.55 1.65 6.25 4.75" />
+		</>
+	)
 }
