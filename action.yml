@@ -1,5 +1,5 @@
-name: OpenSEO audit
-description: Audit preview deploys with OpenSEO and fail the pull request when the SEO score drops or new problems appear.
+name: Tracegarden audit
+description: Audit preview deploys with Tracegarden and fail the pull request when the SEO score drops or new problems appear.
 author: Alexander Silver
 branding:
   icon: search
@@ -28,7 +28,7 @@ inputs:
     required: false
     default: fail
   ignore-checks:
-    description: Check IDs to leave out, like robots-txt, separated by commas or new lines. Every report in the OpenSEO app lists the IDs.
+    description: Check IDs to leave out, like robots-txt, separated by commas or new lines. Every report in the Tracegarden app lists the IDs.
     required: false
   preview:
     description: Treat url as a preview deploy, and forgive the X-Robots-Tag noindex header preview hosts add, canonical tags pointing at production and the domain's email records. "auto" does when the two URLs are on different hosts; "true" or "false" to choose.
@@ -97,14 +97,14 @@ runs:
       with:
         node-version: 24
 
-    - name: Install OpenSEO
+    - name: Install Tracegarden
       shell: bash
       working-directory: ${{ github.action_path }}
       # pnpm leaves out devDependencies under NODE_ENV=production, and the check needs tsx.
       env:
         NODE_ENV: development
       run: |
-        echo "::group::Install OpenSEO"
+        echo "::group::Install Tracegarden"
         npx --yes "$(node -p 'require("./package.json").packageManager')" install --frozen-lockfile
         echo "::endgroup::"
 

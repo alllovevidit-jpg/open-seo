@@ -23,4 +23,4 @@ export const NAV: NavGroup[] = [
 	}
 ]
 
-export const REPOSITORY_URL = 'https://github.com/alexsilver8/open-seo'
+export const REPOSITORY_URL = process.env.NEXT_PUBLIC_REPOSITORY_URL?.trim() || null

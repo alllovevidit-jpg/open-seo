@@ -6,7 +6,7 @@ export interface Settings {
 	theme: ThemeSetting
 	/** Shown on reports and in the browser tab. */
 	brandName: string
-	/** A URL or data URI for the logo on reports. Empty uses the OpenSEO mark. */
+	/** A URL or data URI for the logo on reports. Empty uses the Tracegarden mark. */
 	brandLogo: string
 	/** Hex color used for buttons and highlights on reports. */
 	brandColor: string
@@ -28,7 +28,7 @@ export interface Settings {
 	discordWebhookUrl: string
 	/** Any address that should get each alert as JSON. Never sent back to the browser. */
 	webhookUrl: string
-	/** The address people open OpenSEO at, so links in alerts work. */
+	/** The address people open Tracegarden at, so links in alerts work. */
 	appUrl: string
 }
 
@@ -47,13 +47,13 @@ export type PublicSettings = Omit<Settings, SecretSetting> & {
 	emailReady: boolean
 }
 
-export const DEFAULT_BRAND_COLOR = '#c8f135'
+export const DEFAULT_BRAND_COLOR = '#b65e41'
 
 export const THEME_SETTINGS: ThemeSetting[] = ['light', 'dark', 'system']
 
 export const DEFAULT_SETTINGS: Settings = {
 	theme: 'light',
-	brandName: 'OpenSEO',
+	brandName: 'Tracegarden',
 	brandLogo: '',
 	brandColor: DEFAULT_BRAND_COLOR,
 	reportFooter: '',

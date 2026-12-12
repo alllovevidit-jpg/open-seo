@@ -10,7 +10,7 @@ const MARKS: Record<Status, string> = { pass: '✔', warn: '▲', fail: '✖', i
 /** GitHub caps comments at 65,536 characters. */
 const MAX_LENGTH = 60_000
 
-/** Marks OpenSEO's comment on a pull request, so the next run updates it instead of adding one. */
+/** Marks Tracegarden's comment on a pull request, so the next run updates it instead of adding one. */
 export function commentMarker(key: string): string {
 	return `<!-- openseo-check ${key} -->`
 }
@@ -82,7 +82,7 @@ export function toMarkdown(results: CheckResults, version: string): string {
 		? `Compared ${options.preview ? 'the preview with production' : 'it with the baseline'} on ${formatCount(pages.length, 'page')}.`
 		: `Audited ${formatCount(pages.length, 'page')}.`
 	const lines = [
-		`### ${passed ? '✔ OpenSEO check passed' : '✖ OpenSEO check failed'}`,
+		`### ${passed ? '✔ Tracegarden check passed' : '✖ Tracegarden check failed'}`,
 		'',
 		intro,
 		''
@@ -133,7 +133,7 @@ export function toMarkdown(results: CheckResults, version: string): string {
 	].filter(Boolean)
 	lines.push(
 		'',
-		`<sub>${notes.join(' ')} Checked with [OpenSEO](https://github.com/alexsilver8/open-seo) ${version}.</sub>`
+		`<sub>${notes.join(' ')} Checked with [Tracegarden](https://github.com/alllovevidit-jpg/open-seo) ${version}.</sub>`
 	)
 	const markdown = lines.join('\n')
 

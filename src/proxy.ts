@@ -41,9 +41,9 @@ export function proxy(request: NextRequest): NextResponse {
 		return NextResponse.next()
 	}
 
-	return new NextResponse('Sign in to manage OpenSEO.', {
+	return new NextResponse('Sign in to manage Tracegarden.', {
 		status: 401,
-		headers: { 'www-authenticate': 'Basic realm="OpenSEO admin", charset="UTF-8"' }
+		headers: { 'www-authenticate': 'Basic realm="Tracegarden admin", charset="UTF-8"' }
 	})
 }
 

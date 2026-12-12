@@ -28,7 +28,7 @@ const ReportFooter = (props: ReportFooterProps) => {
 			)}
 			<p className="report-footer-line muted">
 				{footer || `Prepared by ${brandName}`} · Generated {absoluteDate(createdAt)} with
-				OpenSEO
+				Tracegarden
 			</p>
 		</footer>
 	)

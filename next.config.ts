@@ -4,6 +4,7 @@ import pkg from './package.json'
 const nextConfig: NextConfig = {
 	output: 'standalone',
 	poweredByHeader: false,
+	experimental: { agentUpgrade: 'security' },
 	env: { OPENSEO_VERSION: pkg.version },
 	async headers() {
 		return [

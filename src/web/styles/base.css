@@ -1,66 +1,63 @@
 /*
- * OpenSEO design tokens: "Signal".
- * Cool slate canvas on a fine graph-paper grid, near-black ink, one electric volt accent.
- * Display type is Bricolage Grotesque, UI type Instrument Sans, data IBM Plex Mono.
+ * Tracegarden design tokens: "Field Notes".
+ * Warm paper, botanical ink, and a clay-red mark bring a quieter editorial tone.
  * Status colors are validated for color-blind separation and always ship with an icon and label.
  */
 :root {
-	color-scheme: light dark;
+	color-scheme: light;
 
-	--font-display: 'Bricolage Grotesque Variable', 'Avenir Next', system-ui, sans-serif;
+	--font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
 	--font-ui: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--font-data: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-	--canvas: light-dark(#eef1f5, #0a0e16);
-	--canvas-grid: light-dark(rgb(11 18 32 / 0.05), rgb(255 255 255 / 0.035));
-	--surface: light-dark(#ffffff, #121826);
-	--surface-2: light-dark(#f6f7f9, #0e131e);
-	--surface-sunk: light-dark(#f1f3f6, #0c111b);
-	--field: light-dark(#f3f5f8, #182031);
-	--hover: light-dark(rgb(11 18 32 / 0.045), rgb(255 255 255 / 0.05));
-	--line: light-dark(#e2e6ed, #222a3a);
-	--line-strong: light-dark(#cdd3dd, #313b4f);
+	--canvas: #f4f0e5;
+	--canvas-grid: rgb(87 105 75 / 0.04);
+	--surface: #fffdf7;
+	--surface-2: #eeeadd;
+	--surface-sunk: #f8f5ec;
+	--field: #fffefa;
+	--hover: rgb(61 91 69 / 0.08);
+	--line: #ded9c8;
+	--line-strong: #c9c1ad;
 
-	--ink: light-dark(#0b1220, #eef1f6);
-	--ink-2: light-dark(#3b4557, #b9c2d1);
-	--ink-3: light-dark(#697386, #8691a5);
+	--ink: #27302a;
+	--ink-2: #596258;
+	--ink-3: #777d70;
 
-	/* The brand accent. White-label settings override --accent and --on-accent. */
-	--accent: #c8f135;
-	--on-accent: #0b1220;
-	--accent-soft: color-mix(in oklab, var(--accent) 24%, transparent);
+	--accent: #b65e41;
+	--on-accent: #fffaf3;
+	--accent-soft: color-mix(in oklab, var(--accent) 16%, transparent);
 
-	--primary: light-dark(#0b1220, #eef1f6);
-	--on-primary: light-dark(#ffffff, #0b1220);
+	--primary: #315746;
+	--on-primary: #ffffff;
 
-	--pass: light-dark(#13935a, #20a07a);
-	--warn: light-dark(#d99100, #bf8110);
-	--fail: light-dark(#d8344d, #e5506a);
-	--info: light-dark(#5b6b85, #8691a5);
-	--pass-soft: color-mix(in oklab, var(--pass) 13%, transparent);
-	--warn-soft: color-mix(in oklab, var(--warn) 15%, transparent);
-	--fail-soft: color-mix(in oklab, var(--fail) 12%, transparent);
-	--info-soft: color-mix(in oklab, var(--info) 12%, transparent);
+	--pass: #3b7550;
+	--warn: #9c741e;
+	--fail: #b4503c;
+	--info: #4b7481;
+	--pass-soft: color-mix(in oklab, var(--pass) 16%, transparent);
+	--warn-soft: color-mix(in oklab, var(--warn) 18%, transparent);
+	--fail-soft: color-mix(in oklab, var(--fail) 16%, transparent);
+	--info-soft: color-mix(in oklab, var(--info) 16%, transparent);
 
-	/* One saturated hue per audit category, shown as solid tiles with white icons. */
-	--cat-onpage: #3b5bfd;
-	--cat-performance: #f2700f;
-	--cat-usability: #0f9f8f;
-	--cat-security: #8a4fd1;
-	--cat-links: #0b84cf;
-	--cat-social: #e0447a;
-	--cat-ai: #6b9a00;
+	--cat-onpage: #466f4d;
+	--cat-performance: #bd7143;
+	--cat-usability: #508588;
+	--cat-security: #7f6886;
+	--cat-links: #477388;
+	--cat-social: #a75e69;
+	--cat-ai: #858b47;
 
-	--radius-sm: 6px;
-	--radius-md: 10px;
-	--radius-lg: 14px;
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
 	--radius-xl: 18px;
 
-	--shadow-card: 0 1px 0 rgb(11 18 32 / 0.03), 0 1px 3px rgb(11 18 32 / 0.06);
-	--shadow-panel: 0 1px 0 rgb(11 18 32 / 0.04), 0 12px 32px -16px rgb(11 18 32 / 0.18);
-	--shadow-pop: 0 18px 44px -12px rgb(11 18 32 / 0.28), 0 3px 10px rgb(11 18 32 / 0.08);
+	--shadow-card: 0 8px 26px -18px rgb(41 48 36 / 0.25);
+	--shadow-panel: 0 12px 36px -24px rgb(41 48 36 / 0.24);
+	--shadow-pop: 0 18px 42px -24px rgb(41 48 36 / 0.32);
 
-	--ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Settings → Appearance. Without data-theme the page follows the system. */
@@ -70,6 +67,62 @@
 
 :root[data-theme='dark'] {
 	color-scheme: dark;
+	--canvas: #202720;
+	--canvas-grid: rgb(235 225 201 / 0.04);
+	--surface: #29332b;
+	--surface-2: #333e35;
+	--surface-sunk: #232b24;
+	--field: #222b24;
+	--hover: rgb(220 213 189 / 0.08);
+	--line: #414b40;
+	--line-strong: #566052;
+	--ink: #f1eddf;
+	--ink-2: #c4c5b4;
+	--ink-3: #a1a794;
+	--accent: #d18767;
+	--on-accent: #211f1a;
+	--accent-soft: color-mix(in oklab, var(--accent) 20%, transparent);
+	--primary: #78977b;
+	--on-primary: #17231b;
+	--pass: #91b794;
+	--warn: #d3b36b;
+	--fail: #e08b77;
+	--info: #8db4bd;
+	--pass-soft: color-mix(in oklab, var(--pass) 18%, transparent);
+	--warn-soft: color-mix(in oklab, var(--warn) 18%, transparent);
+	--fail-soft: color-mix(in oklab, var(--fail) 18%, transparent);
+	--info-soft: color-mix(in oklab, var(--info) 18%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root[data-theme='system'] {
+		color-scheme: dark;
+		--canvas: #202720;
+		--canvas-grid: rgb(235 225 201 / 0.04);
+		--surface: #29332b;
+		--surface-2: #333e35;
+		--surface-sunk: #232b24;
+		--field: #222b24;
+		--hover: rgb(220 213 189 / 0.08);
+		--line: #414b40;
+		--line-strong: #566052;
+		--ink: #f1eddf;
+		--ink-2: #c4c5b4;
+		--ink-3: #a1a794;
+		--accent: #d18767;
+		--on-accent: #211f1a;
+		--accent-soft: color-mix(in oklab, var(--accent) 20%, transparent);
+		--primary: #78977b;
+		--on-primary: #17231b;
+		--pass: #91b794;
+		--warn: #d3b36b;
+		--fail: #e08b77;
+		--info: #8db4bd;
+		--pass-soft: color-mix(in oklab, var(--pass) 18%, transparent);
+		--warn-soft: color-mix(in oklab, var(--warn) 18%, transparent);
+		--fail-soft: color-mix(in oklab, var(--fail) 18%, transparent);
+		--info-soft: color-mix(in oklab, var(--info) 18%, transparent);
+	}
 }
 
 *,
@@ -89,10 +142,16 @@ body {
 	color: var(--ink);
 	background-color: var(--canvas);
 	background-image:
-		linear-gradient(var(--canvas-grid) 1px, transparent 1px),
-		linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
-	background-size: 24px 24px;
-	background-attachment: fixed;
+		radial-gradient(
+			ellipse at 12% 0%,
+			color-mix(in oklab, var(--accent) 8%, transparent),
+			transparent 34rem
+		),
+		radial-gradient(
+			ellipse at 92% 18%,
+			color-mix(in oklab, var(--primary) 6%, transparent),
+			transparent 38rem
+		);
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
 }
@@ -162,21 +221,11 @@ pre {
 	color: var(--ink-3);
 }
 
-/* The volt highlighter stroke behind a word or two in a headline. */
 .highlight {
 	position: relative;
 	z-index: 0;
-	white-space: nowrap;
-}
-
-.highlight::before {
-	content: '';
-	position: absolute;
-	inset: 52% -0.12em 0.02em -0.12em;
-	z-index: -1;
-	background: var(--accent);
-	border-radius: 3px;
-	transform: skew(-8deg) rotate(-0.6deg);
+	color: var(--primary);
+	font-style: italic;
 }
 
 /* ── Controls ───────────────────────────────────────────────────────────── */
@@ -186,10 +235,10 @@ pre {
 	align-items: center;
 	justify-content: center;
 	gap: 7px;
-	height: 36px;
+	height: 38px;
 	padding: 0 14px;
-	border: 1px solid var(--line-strong);
-	border-radius: var(--radius-md);
+	border: 1px solid color-mix(in oklab, var(--line-strong) 82%, var(--surface));
+	border-radius: 10px;
 	background: var(--surface);
 	color: var(--ink);
 	font-weight: 550;
@@ -197,45 +246,59 @@ pre {
 	text-decoration: none;
 	white-space: nowrap;
 	cursor: pointer;
+	box-shadow: 0 1px 2px rgb(34 42 32 / 0.05);
 	transition:
-		background 0.15s,
-		border-color 0.15s,
-		transform 0.15s var(--ease-out);
+		background 0.18s,
+		border-color 0.18s,
+		box-shadow 0.18s,
+		color 0.18s,
+		transform 0.18s var(--ease-out);
 }
 
 .button:hover {
 	background: var(--field);
+	border-color: var(--line-strong);
+	box-shadow: 0 5px 14px -9px rgb(34 42 32 / 0.34);
+	transform: translateY(-1px);
 }
 
 .button:active {
-	transform: translateY(1px);
+	box-shadow: none;
+	transform: translateY(0) scale(0.985);
 }
 
 .button:disabled {
 	opacity: 0.5;
 	cursor: not-allowed;
 	transform: none;
+	box-shadow: none;
 }
 
 .button--primary {
 	border-color: var(--primary);
 	background: var(--primary);
 	color: var(--on-primary);
-	box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.16),
+		0 4px 12px -7px var(--primary);
 }
 
 .button--primary:hover {
 	background: color-mix(in oklab, var(--primary) 86%, var(--accent));
+	border-color: color-mix(in oklab, var(--primary) 80%, var(--accent));
+	box-shadow: 0 8px 18px -10px var(--primary);
 }
 
 .button--accent {
 	border-color: transparent;
 	background: var(--accent);
 	color: var(--on-accent);
+	box-shadow: 0 4px 12px -7px var(--accent);
 }
 
 .button--accent:hover {
 	background: color-mix(in oklab, var(--accent) 88%, var(--ink));
+	box-shadow: 0 8px 18px -10px var(--accent);
 }
 
 .button--quiet {
@@ -275,11 +338,16 @@ pre {
 	background: transparent;
 	color: var(--ink-2);
 	cursor: pointer;
+	transition:
+		background 0.18s,
+		color 0.18s,
+		transform 0.18s var(--ease-out);
 }
 
 .icon-button:hover {
 	background: var(--hover);
 	color: var(--ink);
+	transform: translateY(-1px);
 }
 
 .text-input,
@@ -292,7 +360,9 @@ pre {
 	background: var(--surface);
 	transition:
 		border-color 0.15s,
-		box-shadow 0.15s;
+		box-shadow 0.15s,
+		background 0.15s;
+	box-shadow: 0 1px 2px rgb(34 42 32 / 0.04);
 }
 
 .text-input::placeholder {
@@ -335,7 +405,10 @@ textarea.text-input {
 	border-radius: 999px;
 	background: var(--line-strong);
 	cursor: pointer;
-	transition: background 0.2s;
+	box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
+	transition:
+		background 0.2s,
+		box-shadow 0.2s;
 }
 
 .toggle::after {
@@ -353,6 +426,7 @@ textarea.text-input {
 
 .toggle[aria-checked='true'] {
 	background: var(--ink);
+	box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.2);
 }
 
 .toggle[aria-checked='true']::after {

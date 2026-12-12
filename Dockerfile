@@ -1,4 +1,4 @@
-# OpenSEO as a small production image: docker build -t openseo . && docker run -p 3000:3000 -v openseo-data:/data openseo
+# Tracegarden as a small production image: docker build -t openseo . && docker run -p 3000:3000 -v openseo-data:/data openseo
 
 FROM node:22-alpine AS build
 WORKDIR /app

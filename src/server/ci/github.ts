@@ -29,7 +29,7 @@ export async function writeSummary(markdown: string): Promise<void> {
 export function annotation(level: 'error' | 'warning' | 'notice', message: string): string {
 	const data = message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')
 
-	return `::${level} title=OpenSEO::${data}`
+	return `::${level} title=Tracegarden::${data}`
 }
 
 async function github<T>(token: string, method: string, path: string, body?: unknown): Promise<T> {

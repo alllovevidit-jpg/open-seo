@@ -4,9 +4,9 @@ import { memo } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { BrandMark } from '@web/components/brand-mark'
-import { Icon } from '@web/components/icon'
+import ScrollExperience from '@web/components/scroll-experience/scroll-experience'
 import { NavItem } from './components/nav-item'
-import { NAV, REPOSITORY_URL } from './app-shell.constants'
+import { NAV } from './app-shell.constants'
 import type { AppShellProps } from './app-shell.types'
 import { isActive } from './app-shell.utils'
 
@@ -18,11 +18,12 @@ const AppShell = (props: AppShellProps) => {
 
 	return (
 		<div className="app-shell">
-			<aside className="sidebar">
+			<ScrollExperience />
+			<header className="site-header">
 				<Link href="/" className="sidebar-brand">
 					<BrandMark name={brandName} logo={brandLogo} />
 				</Link>
-				<nav className="sidebar-nav" aria-label="Sections">
+				<nav className="sidebar-nav" aria-label="Main navigation">
 					{NAV.map((group) => (
 						<div key={group.title} className="sidebar-group">
 							<span className="sidebar-group-title">{group.title}</span>
@@ -38,16 +39,11 @@ const AppShell = (props: AppShellProps) => {
 						</div>
 					))}
 				</nav>
-				<a
-					className="sidebar-footer"
-					href={REPOSITORY_URL}
-					target="_blank"
-					rel="noreferrer"
-				>
-					<Icon name="code" size={15} />
-					<span>Open source · MIT</span>
-				</a>
-			</aside>
+				<div className="site-header-note">
+					<span className="site-header-note-mark" aria-hidden="true" />
+					<span>Make the next fix count.</span>
+				</div>
+			</header>
 			<main className="app-panel">{children}</main>
 		</div>
 	)

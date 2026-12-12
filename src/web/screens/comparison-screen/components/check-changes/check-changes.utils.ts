@@ -89,7 +89,7 @@ export function groupsFor(comparison: ReportComparison): ChangeGroupInfo[] {
 			id: 'one-sided',
 			kinds: ['added', 'removed'],
 			title: 'Only in one audit',
-			description: 'Checks OpenSEO added or dropped between the two audits.',
+			description: 'Checks added or removed between the two audits.',
 			tone: 'info',
 			open: false
 		},

@@ -285,7 +285,7 @@ describe('toMarkdown', () => {
 
 	it('sums up the check for a pull request', () => {
 		const markdown = toMarkdown(results, '0.3.0')
-		expect(markdown).toContain('### ✖ OpenSEO check failed')
+		expect(markdown).toContain('### ✖ Tracegarden check failed')
 		expect(markdown).toContain('Compared the preview with production on 1 page.')
 		expect(markdown).toContain(
 			`| ✖ | \`/\` | ${production.score} ${production.grade} | ${verdict.report!.score} ${verdict.report!.grade} |`
@@ -293,7 +293,7 @@ describe('toMarkdown', () => {
 		expect(markdown).toContain('- ✖ **title** (On-page SEO): The page has no &lt;title&gt;.')
 		expect(markdown).toContain('<details><summary>Every change on / (1)</summary>')
 		expect(markdown).toContain(
-			'Checked with [OpenSEO](https://github.com/alexsilver8/open-seo) 0.3.0.'
+			'Checked with [Tracegarden](https://github.com/alllovevidit-jpg/open-seo) 0.3.0.'
 		)
 	})
 
@@ -319,7 +319,7 @@ describe('toMarkdown', () => {
 describe('annotation', () => {
 	it('escapes messages the way GitHub reads them', () => {
 		expect(annotation('error', '100% broken\nsecond line')).toBe(
-			'::error title=OpenSEO::100%25 broken%0Asecond line'
+			'::error title=Tracegarden::100%25 broken%0Asecond line'
 		)
 	})
 })

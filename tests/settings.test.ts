@@ -37,7 +37,7 @@ describe('mergeSettings', () => {
 	it('caps numbers and falls back to the default name', () => {
 		const merged = mergeSettings(DEFAULT_SETTINGS, { crawlPageLimit: 10_000, brandName: '   ' })
 		expect(merged.crawlPageLimit).toBe(500)
-		expect(merged.brandName).toBe('OpenSEO')
+		expect(merged.brandName).toBe('Tracegarden')
 	})
 })
 

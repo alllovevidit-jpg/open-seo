@@ -1,21 +1,16 @@
 {
-	"name": "open-seo",
-	"productName": "OpenSEO",
+	"name": "tracegarden",
+	"productName": "Tracegarden",
 	"version": "0.3.0",
-	"description": "An open-source SEO audit tool: graded website reports, a site crawler, PDF reports and link previews for every major platform.",
-	"author": "Alexander Silver",
-	"homepage": "https://github.com/alexsilver8/open-seo",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/alexsilver8/open-seo.git"
-	},
-	"bugs": "https://github.com/alexsilver8/open-seo/issues",
+	"description": "A self-hosted website diagnostics workspace for search health, technical audits, and site monitoring.",
+	"author": "Tracegarden",
 	"keywords": [
 		"seo",
 		"seo-audit",
 		"website-audit",
 		"site-crawler",
 		"lighthouse",
+		"core-web-vitals",
 		"nextjs",
 		"self-hosted"
 	],
@@ -44,7 +39,7 @@
 		"@fontsource-variable/instrument-sans": "^5.3.0",
 		"@fontsource/ibm-plex-mono": "^5.3.0",
 		"cheerio": "^1.2.0",
-		"next": "^16.4.0",
+		"next": "16.5.1",
 		"nodemailer": "^10.0.16",
 		"react": "^19.3.0",
 		"react-dom": "^19.3.0"

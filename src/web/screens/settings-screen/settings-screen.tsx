@@ -8,6 +8,7 @@ import {
 	type PublicSettings,
 	type Settings
 } from '@shared/settings'
+import { REPOSITORY_URL } from '@web/components/app-shell/app-shell.constants'
 import { Icon } from '@web/components/icon'
 import { PageHeader } from '@web/components/page-header'
 import { AppUrlField } from './components/app-url-field'
@@ -191,7 +192,7 @@ const SettingsScreen = (props: SettingsScreenProps) => {
 				</Row>
 				<Row
 					label="Links in alerts"
-					note="The address you open OpenSEO at, so links in alerts work. Empty means http://localhost:3000."
+					note="The address you open Tracegarden at, so links in alerts work. Empty means http://localhost:3000."
 					htmlFor="s-app-url"
 				>
 					<AppUrlField id="s-app-url" value={settings.appUrl} onChange={update} />
@@ -210,18 +211,20 @@ const SettingsScreen = (props: SettingsScreenProps) => {
 
 			<Section title="About">
 				<Row
-					label={`OpenSEO ${version}`}
-					note="Free and open source under the MIT license. Reports, crawls and settings are JSON files in the data folder."
+					label={`Tracegarden ${version}`}
+					note="A self-hosted site-audit workspace. Reports, crawls and settings are stored as JSON files in the data folder."
 				>
-					<a
-						className="button"
-						href="https://github.com/alexsilver8/open-seo"
-						target="_blank"
-						rel="noreferrer"
-					>
-						<Icon name="code" size={15} />
-						Source code
-					</a>
+					{REPOSITORY_URL && (
+						<a
+							className="button"
+							href={REPOSITORY_URL}
+							target="_blank"
+							rel="noreferrer"
+						>
+							<Icon name="code" size={15} />
+							Source code
+						</a>
+					)}
 				</Row>
 			</Section>
 		</div>

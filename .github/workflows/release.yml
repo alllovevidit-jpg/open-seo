@@ -73,7 +73,7 @@ jobs:
           push: true
           tags: ${{ steps.tags.outputs.list }}
           labels: |
-            org.opencontainers.image.title=OpenSEO
+            org.opencontainers.image.title=Tracegarden
             org.opencontainers.image.description=Self-hosted SEO audits, a site crawler and link previews for every major platform.
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.licenses=MIT
@@ -82,7 +82,7 @@ jobs:
           cache-to: type=gha,mode=max
 
   # Point the major version tag (v0) at each release, so workflows using
-  # `alexsilver8/open-seo@v0` get the latest GitHub Action without changing anything.
+  # `alllovevidit-jpg/open-seo@v0` get the latest GitHub Action without changing anything.
   action-tag:
     name: action-tag
     needs: release-please

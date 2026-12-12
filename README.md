@@ -1,6 +1,6 @@
 <img src="src/app/icon.svg" alt="" width="72" height="72" />
 
-# OpenSEO
+# Tracegarden
 
 An open-source SEO audit tool you run yourself. Paste a URL and, about 15 seconds later, get a
 graded report (A+ to F) across on-page SEO, performance, usability, security, links, social and
@@ -8,20 +8,20 @@ AI search readiness, with the fixes ranked by how much they matter.
 
 No paid APIs, no account, no database to set up.
 
-[![ci](https://github.com/alexsilver8/open-seo/actions/workflows/ci.yml/badge.svg)](https://github.com/alexsilver8/open-seo/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/alexsilver8/open-seo)](https://github.com/alexsilver8/open-seo/releases)
-[![MIT license](https://img.shields.io/github/license/alexsilver8/open-seo)](LICENSE)
+[![ci](https://github.com/alllovevidit-jpg/open-seo/actions/workflows/ci.yml/badge.svg)](https://github.com/alllovevidit-jpg/open-seo/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/alllovevidit-jpg/open-seo)](https://github.com/alllovevidit-jpg/open-seo/releases)
+[![MIT license](https://img.shields.io/github/license/alllovevidit-jpg/open-seo)](LICENSE)
 
 ```bash
-docker run -d --name openseo -p 3000:3000 -v openseo-data:/data ghcr.io/alexsilver8/open-seo
+docker run -d --name openseo -p 3000:3000 -v openseo-data:/data ghcr.io/alllovevidit-jpg/open-seo
 ```
 
 Then open [http://localhost:3000](http://localhost:3000). [More ways to run it](#run-it).
 
-![OpenSEO auditing a site, then showing how its link looks on Google, Facebook, X and more](docs/demo.gif)
+![Tracegarden auditing a site, then showing how its link looks on Google, Facebook, X and more](docs/demo.gif)
 
-OpenSEO is an independent project inspired by hosted audit tools like SEOptimer. It is not
-affiliated with any of them.
+Tracegarden is a self-hosted SEO audit workspace. It is not affiliated with hosted audit tools
+like SEOptimer.
 
 ## What it does
 
@@ -74,13 +74,13 @@ Checks that pass earn their full weight, warnings half, failures nothing. Inform
 ## Run it
 
 All you need is [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker
-Engine on Linux). Start OpenSEO with:
+Engine on Linux). Start Tracegarden with:
 
 ```bash
-docker run -d --name openseo --restart unless-stopped -p 3000:3000 -v openseo-data:/data ghcr.io/alexsilver8/open-seo
+docker run -d --name openseo --restart unless-stopped -p 3000:3000 -v openseo-data:/data ghcr.io/alllovevidit-jpg/open-seo
 ```
 
-Open [http://localhost:3000](http://localhost:3000) and paste a URL. OpenSEO keeps running in the
+Open [http://localhost:3000](http://localhost:3000) and paste a URL. Tracegarden keeps running in the
 background and starts again with Docker. Reports, crawls and settings live in the `openseo-data`
 volume, so they survive restarts and updates. The image works on Intel and Apple silicon.
 
@@ -89,7 +89,7 @@ volume, so they survive restarts and updates. The image works on Intel and Apple
 | Stop it               | `docker stop openseo`                                                                 |
 | Start it again        | `docker start openseo`                                                                |
 | See what it's doing   | `docker logs -f openseo`                                                              |
-| Update to the latest  | `docker pull ghcr.io/alexsilver8/open-seo`, then `docker rm -f openseo` and run again |
+| Update to the latest  | `docker pull ghcr.io/alllovevidit-jpg/open-seo`, then `docker rm -f openseo` and run again |
 | Use another port      | Change `-p 3000:3000` to `-p 8080:3000`                                               |
 | Delete all saved data | `docker rm -f openseo && docker volume rm openseo-data`                               |
 
@@ -99,12 +99,12 @@ options from the table below go in with `-e`, like `-e ADMIN_PASSWORD=…`.
 To audit a site running on your own computer, add
 `-e OPENSEO_ALLOW_PRIVATE=true --add-host host.docker.internal:host-gateway` to the command and
 use `http://host.docker.internal:<port>` instead of `localhost` (inside Docker, `localhost` is
-OpenSEO itself).
+Tracegarden itself).
 
 ### Build it from source
 
 ```bash
-git clone https://github.com/alexsilver8/open-seo.git
+git clone https://github.com/alllovevidit-jpg/open-seo.git
 cd open-seo
 docker compose up -d
 ```
@@ -126,9 +126,9 @@ Or for a faster production build: `pnpm build && pnpm start`.
 
 ### On Vercel
 
-Vercel doesn't keep files between requests, so OpenSEO keeps its data in Redis there instead.
+Vercel doesn't keep files between requests, so Tracegarden keeps its data in Redis there instead.
 In the project's **Storage** tab, add **Upstash for Redis** (it has a free plan) and redeploy.
-The integration sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`, and OpenSEO picks them up on
+The integration sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`, and Tracegarden picks them up on
 its own. Monitors run on a timer inside the server, which Vercel pauses between requests, so
 use Docker if you rely on them.
 
@@ -137,21 +137,22 @@ use Docker if you rely on them.
 Everything below is optional. With `docker run`, pass them with `-e`; with Compose, put them in a
 `.env` file next to `docker-compose.yml`; without Docker, copy `.env.example` to `.env.local`.
 
-| Variable                 | Does                                                                                               |
-| ------------------------ | -------------------------------------------------------------------------------------------------- |
-| `PAGESPEED_API_KEY`      | A free Google PageSpeed key for Core Web Vitals and screenshots. You can also add it in Settings   |
-| `ADMIN_PASSWORD`         | Asks for a password (user `admin`) on history, the crawler and settings                            |
-| `OPENSEO_DATA_DIR`       | Where data is stored. Defaults to `./data`                                                         |
-| `UPSTASH_REDIS_REST_URL` | With `UPSTASH_REDIS_REST_TOKEN`, keeps data in Upstash Redis instead (see On Vercel)               |
-| `OPENSEO_RATE_LIMIT`     | Audits per visitor per hour, and the same number of share previews. Defaults to 60; 0 turns it off |
-| `OPENSEO_MAX_CONCURRENT` | Audits and crawls running at once. Defaults to 4                                                   |
-| `OPENSEO_ALLOW_PRIVATE`  | Set to `true` to audit localhost and private networks                                              |
-| `OPENSEO_USER_AGENT`     | The User-Agent sent to audited sites                                                               |
-| `SMTP_URL`               | The mail server for alert emails, like `smtps://user:password@smtp.example.com:465`                |
-| `SMTP_FROM`              | Who alert emails come from, like `OpenSEO <seo@example.com>`                                       |
-| `OPENSEO_SCHEDULER`      | Set to `false` to stop this copy of OpenSEO running monitors                                       |
+| Variable                     | Does                                                                                                      |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `PAGESPEED_API_KEY`          | A free Google PageSpeed key for Core Web Vitals and screenshots. You can also add it in Settings          |
+| `ADMIN_PASSWORD`             | Asks for a password (user `admin`) on history, the crawler and settings                                   |
+| `OPENSEO_DATA_DIR`           | Where data is stored. Defaults to `./data`                                                                |
+| `UPSTASH_REDIS_REST_URL`     | With `UPSTASH_REDIS_REST_TOKEN`, keeps data in Upstash Redis instead (see On Vercel)                      |
+| `OPENSEO_RATE_LIMIT`         | Audits per visitor per hour, and the same number of share previews. Defaults to 60; 0 turns it off        |
+| `OPENSEO_MAX_CONCURRENT`     | Audits and crawls running at once. Defaults to 4                                                          |
+| `OPENSEO_ALLOW_PRIVATE`      | Set to `true` to audit localhost and private networks                                                     |
+| `OPENSEO_USER_AGENT`         | The User-Agent sent to audited sites                                                                      |
+| `NEXT_PUBLIC_REPOSITORY_URL` | Optional GitHub URL shown as the source-code link in Settings. Set it to your repository before building. |
+| `SMTP_URL`                   | The mail server for alert emails, like `smtps://user:password@smtp.example.com:465`                       |
+| `SMTP_FROM`                  | Who alert emails come from, like `Tracegarden <seo@example.com>`                                              |
+| `OPENSEO_SCHEDULER`          | Set to `false` to stop this copy of Tracegarden running monitors                                              |
 
-You only need `ADMIN_PASSWORD` if other people can reach your OpenSEO, like on a shared network.
+You only need `ADMIN_PASSWORD` if other people can reach your Tracegarden, like on a shared network.
 Shared reports and comparisons, the home page and Share preview stay open; everything else asks
 for it.
 
@@ -165,7 +166,7 @@ data URI), `brandColor` (a hex color), `reportFooter`, `ctaText` and `ctaUrl` in
 ## Monitors and alerts
 
 Under **Monitors**, add a page and pick how often to audit it: every day or every week, at an hour
-in your time zone. OpenSEO audits it straight away, so later runs have something to compare
+in your time zone. Tracegarden audits it straight away, so later runs have something to compare
 with, then on schedule for as long as it's running (keep `--restart unless-stopped` in the Docker
 command). Every run is a normal audit in History, marked _Monitor_.
 
@@ -173,7 +174,7 @@ Each monitor alerts when:
 
 - **The score drops** by 5 points or more since the last run (1, 3 or 10 points, or never). The
   alert names the checks that started failing and links to the before-and-after comparison.
-- **The page stops loading**, and again when it's back. OpenSEO tries once more after 30 seconds
+- **The page stops loading**, and again when it's back. Tracegarden tries once more after 30 seconds
   before calling a page down.
 - **The SSL certificate** is invalid, or expires within 14 days (7, 30, or never), with
   reminders at 7, 3 and 1 days.
@@ -188,7 +189,7 @@ Alerts go wherever you set up under **Settings → Alerts**, all at once:
 | Webhook | Any URL. It gets each alert as JSON, for Zapier, n8n, Make or your own code              |
 
 **Send a test alert** in Settings checks every channel at once. Set **Links in alerts** to the
-address you open OpenSEO at, so the links in alerts work.
+address you open Tracegarden at, so the links in alerts work.
 
 `SMTP_URL` works with any mail provider. Use an app password for Gmail, or the SMTP details from
 Resend, Postmark, Mailgun or your host:
@@ -196,12 +197,12 @@ Resend, Postmark, Mailgun or your host:
 ```bash
 docker run -d --name openseo --restart unless-stopped -p 3000:3000 -v openseo-data:/data \
   -e SMTP_URL='smtps://you%40gmail.com:app-password@smtp.gmail.com:465' \
-  -e SMTP_FROM='OpenSEO <you@gmail.com>' \
-  ghcr.io/alexsilver8/open-seo
+  -e SMTP_FROM='Tracegarden <you@gmail.com>' \
+  ghcr.io/alllovevidit-jpg/open-seo
 ```
 
 Encode `@` in the user name as `%40`. Use `smtps://` with port 465, or `smtp://` with port 587
-(OpenSEO upgrades to TLS when the server offers it).
+(Tracegarden upgrades to TLS when the server offers it).
 
 The JSON webhook gets:
 
@@ -289,7 +290,7 @@ jobs:
         permissions:
             pull-requests: write
         steps:
-            - uses: alexsilver8/open-seo@v0
+            - uses: alllovevidit-jpg/open-seo@v0
               with:
                   url: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
                   baseline-url: https://www.example.com
@@ -309,7 +310,7 @@ The results go to the run's summary and to a comment on the pull request, which 
 update. `@v0` follows the latest release; pin a release like `@v0.3.0` or a commit to stay put.
 
 Previews differ from production in ways that aren't the code's doing, so when the baseline is on
-another host OpenSEO leaves out the `X-Robots-Tag: noindex` header preview hosts add, canonical
+another host Tracegarden leaves out the `X-Robots-Tag: noindex` header preview hosts add, canonical
 tags (they point at production) and the domain's email records. Timings (server response,
 download time and Core Web Vitals) vary between runs, so the check leaves them out too. Leave out
 other checks with `ignore-checks`, like `robots-txt, ai-crawlers` if your previews block crawlers
@@ -328,7 +329,7 @@ Without preview deploys, start the site in the job and hold it to a minimum scor
 
 ```yaml
 - run: npm ci && npm run build && (npm start &) && npx wait-on http://localhost:3000
-- uses: alexsilver8/open-seo@v0
+- uses: alllovevidit-jpg/open-seo@v0
   with:
       url: http://localhost:3000
       allow-private: true
@@ -357,7 +358,7 @@ exits with 1 when the check fails; `pnpm check --help` lists them.
 
 ## MCP server
 
-OpenSEO is an [MCP](https://modelcontextprotocol.io) server, so AI tools like Claude and Cursor can
+Tracegarden is an [MCP](https://modelcontextprotocol.io) server, so AI tools like Claude and Cursor can
 use it: "audit our pricing page and fix what it finds", "compare our home page with
 competitor.com", "why did the score drop since last week?". It's built in at `/api/mcp`:
 
@@ -368,7 +369,7 @@ competitor.com", "why did the score drop since last week?". It's built in at `/a
 | VS Code        | In `.vscode/mcp.json`: `{ "servers": { "openseo": { "type": "http", "url": "http://localhost:3000/api/mcp" } } }` |
 | Claude Desktop | The stdio bridge below                                                                                            |
 
-Claude Desktop starts its servers as programs, so it talks to OpenSEO through a small bridge that
+Claude Desktop starts its servers as programs, so it talks to Tracegarden through a small bridge that
 ships in the Docker image. Add this to `claude_desktop_config.json` (Settings → Developer → Edit
 Config):
 
@@ -384,7 +385,7 @@ Config):
 ```
 
 Without Docker, use `"command": "node"` and `"args": ["/path/to/open-seo/scripts/mcp-stdio.mjs"]`
-while OpenSEO runs; `OPENSEO_URL` points it elsewhere.
+while Tracegarden runs; `OPENSEO_URL` points it elsewhere.
 
 | Tool                   | Does                                                                           |
 | ---------------------- | ------------------------------------------------------------------------------ |
@@ -423,8 +424,8 @@ Back it up by copying the folder. With Redis, the same names are keys starting `
 
 - Audits run on your server without a browser, so they see the HTML your server sends.
   Timings are measured from your server; turn on PageSpeed Insights for real-browser numbers.
-- Some sites block automated requests. OpenSEO says so instead of guessing.
-- OpenSEO refuses to audit private and internal addresses unless you allow it, so a public
+- Some sites block automated requests. Tracegarden says so instead of guessing.
+- Tracegarden refuses to audit private and internal addresses unless you allow it, so a public
   install can't be used to reach your own network.
 - Backlinks, keyword rankings and keyword research need large paid data sets, so they aren't
   included. The audit engine is a plain module in `src/server/audit`, ready for a data provider.

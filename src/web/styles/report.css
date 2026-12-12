@@ -1,28 +1,26 @@
-/* ── Report page: floating bar, sidebar of categories, report panel ─────── */
+/* ── Report page: an editorial field report ─────────────────────────────── */
 
 .report-page {
 	display: flex;
 	flex-direction: column;
-	gap: 14px;
-	max-width: 1320px;
+	gap: 22px;
+	max-width: 1420px;
 	margin: 0 auto;
-	padding: 14px;
+	padding: 0 36px 36px;
 }
 
 .report-top-bar {
 	position: sticky;
-	top: 12px;
+	top: 0;
 	z-index: 10;
 	display: flex;
 	align-items: center;
-	gap: 14px;
-	min-height: 56px;
-	padding: 8px 10px 8px 16px;
-	border: 1px solid var(--line);
-	border-radius: var(--radius-lg);
-	background: color-mix(in oklab, var(--surface) 88%, transparent);
-	backdrop-filter: blur(12px);
-	box-shadow: var(--shadow-panel);
+	gap: 16px;
+	min-height: 68px;
+	padding: 8px 0;
+	border-bottom: 1px solid var(--line);
+	background: color-mix(in oklab, var(--canvas) 94%, transparent);
+	backdrop-filter: blur(18px);
 }
 
 .report-top-bar-brand {
@@ -32,8 +30,9 @@
 
 .report-top-bar-site {
 	padding: 4px 10px;
-	border-radius: 7px;
-	background: var(--field);
+	border-left: 1px solid var(--line-strong);
+	border-radius: 0;
+	background: transparent;
 	color: var(--ink-2);
 	font-size: 12.5px;
 	overflow: hidden;
@@ -55,32 +54,33 @@
 
 .report-window {
 	display: grid;
-	grid-template-columns: 260px minmax(0, 1fr);
-	gap: 14px;
+	grid-template-columns: 236px minmax(0, 1fr);
+	gap: clamp(20px, 3vw, 40px);
 	align-items: start;
 }
 
 .report-sidebar {
 	position: sticky;
-	top: 84px;
+	top: 82px;
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
-	padding: 12px;
-	border: 1px solid var(--line);
-	border-radius: var(--radius-xl);
-	background: var(--surface-2);
+	gap: 5px;
+	padding: 10px 0 10px 14px;
+	border: 0;
+	border-left: 1px solid var(--line-strong);
+	border-radius: 0;
+	background: transparent;
 }
 
 .report-sidebar-overall {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	margin-bottom: 10px;
-	padding: 10px;
+	margin-bottom: 8px;
+	padding: 10px 8px;
 	border-radius: var(--radius-md);
-	background: var(--surface);
-	box-shadow: var(--shadow-card);
+	background: var(--surface-2);
+	box-shadow: none;
 	text-decoration: none;
 }
 
@@ -105,7 +105,7 @@
 	align-items: center;
 	gap: 10px;
 	padding: 8px 10px;
-	border-radius: var(--radius-md);
+	border-radius: 4px;
 	text-decoration: none;
 	transition: background 0.15s;
 }
@@ -146,9 +146,9 @@
 .report-hero {
 	padding: clamp(18px, 3vw, 28px);
 	border: 1px solid var(--line);
-	border-radius: var(--radius-xl);
+	border-radius: 4px 14px 14px 14px;
 	background: var(--surface);
-	box-shadow: var(--shadow-card);
+	box-shadow: none;
 	scroll-margin-top: 84px;
 }
 
@@ -703,12 +703,27 @@
 	}
 
 	.report-sidebar {
-		display: none;
+		position: static;
+		display: grid;
+		grid-template-columns: minmax(180px, 0.3fr) minmax(0, 1fr);
+		align-items: center;
+		padding: 8px 0;
+		border-left: 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.report-sidebar-overall {
+		margin: 0;
+	}
+
+	.report-sidebar-nav {
+		flex-direction: row;
+		flex-wrap: wrap;
 	}
 
 	.report-top-bar {
 		flex-wrap: wrap;
-		top: 6px;
+		top: 0;
 	}
 
 	.report-top-bar-site {
@@ -729,7 +744,7 @@
 
 @media (max-width: 640px) {
 	.report-page {
-		padding: 8px;
+		padding: 0 14px 24px;
 	}
 
 	.report-hero-main {
@@ -759,5 +774,14 @@
 
 	.filter-tabs {
 		top: 120px;
+	}
+
+	.report-sidebar {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.report-sidebar-nav {
+		flex-wrap: nowrap;
+		overflow-x: auto;
 	}
 }

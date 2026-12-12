@@ -33,7 +33,7 @@ const MonitorsScreen = (props: MonitorsScreenProps) => {
 			) : (
 				<EmptyState icon="bell" title="No monitors yet">
 					<p>
-						Add a page above. OpenSEO audits it on schedule, keeps every audit in
+						Add a page above. Tracegarden audits it on schedule, keeps every audit in
 						History and alerts you when something changes for the worse.
 					</p>
 				</EmptyState>

@@ -25,11 +25,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 	return {
 		title: {
-			default: `${settings.brandName} · SEO audit`,
+			default: `${settings.brandName} · Website field guide`,
 			template: `%s · ${settings.brandName}`
 		},
 		description:
-			'Audit any page for on-page SEO, speed, links, mobile, security and AI search readiness.'
+			'Tracegarden turns website audits, crawl health, search readiness, and performance signals into a clear field guide for your next improvement.'
 	}
 }
 
