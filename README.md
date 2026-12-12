@@ -130,7 +130,8 @@ Vercel doesn't keep files between requests, so Tracegarden keeps its data in Red
 In the project's **Storage** tab, add **Upstash for Redis** (it has a free plan) and redeploy.
 The integration sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`, and Tracegarden picks them up on
 its own. Monitors run on a timer inside the server, which Vercel pauses between requests, so
-use Docker if you rely on them.
+use Docker if you rely on them. Vercel Hobby allows at most 300 seconds per function invocation;
+long crawls or MCP requests may time out at that limit.
 
 ### Settings
 
